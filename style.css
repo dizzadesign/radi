@@ -1,0 +1,710 @@
+:root{
+  --page-h: 820mm; /* bilo 950mm — kraće za ~14% */
+
+  --k_up: 1.18;
+  --k_space: 0.86;
+
+  /* MANJE RAZMAKA GLOBALNO (desktop) */
+  --page-gap:        calc(2.5mm * var(--k_space));  /* bilo 6mm -> 2.5mm */
+  --page-pad-top:    calc(3mm   * var(--k_space));  /* bilo 6mm -> 3mm */
+  --page-pad-bottom: calc(6mm   * var(--k_space));  /* bilo 16mm -> 6mm */
+
+  /* OFFSETS (desktop) */
+  --offset-hero:               calc(  0mm  * var(--k_up));
+  --offset-names:              calc(-110mm * var(--k_up));
+  --offset-music:              calc(-150mm * var(--k_up));
+  --offset-pozvani:            calc(-155mm * var(--k_up));
+  --offset-venci:              calc(-150mm * var(--k_up));
+  --offset-save:               calc(-113mm * var(--k_up));
+  --offset-lokacija-naslov:    calc(-135mm * var(--k_up));
+  --offset-mapa:               calc(-165mm * var(--k_up));
+
+  --media-w-mm: 180mm;
+  --media-w-pct: 90%;
+  --music-toggle-x: 52%;
+  --music-toggle-y: 52%;
+
+  /* RSVP (desktop) — zbijenije */
+  --offset-rsvp:   calc(-130mm * var(--k_space));
+  --rsvp-card-w:   min(210mm, 100%);
+  --rsvp-gap:      calc(3mm * var(--k_space)); /* bilo 6mm -> 3mm */
+
+  /* Klik-krugovi (desktop default) — po PNG-u */
+  --da-x: 15%;  --da-y: 32%;
+  --ne-x: 75%;  --ne-y: 32%;
+
+  /* Kružići (desktop) */
+  --dot-d:     clamp(18px, 2.2vw, 7mm); /* bilo 22px/9mm */
+  --mark-size: 44%;                     /* bilo 52% */
+
+  /* Polje ispod slike + dugme */
+  --ime-h:       11mm;         /* blago niže */
+  --btn-pad-v:    3mm;
+  --btn-pad-h:   10mm;
+
+  /* REP — zbijenije */
+  --tail-gap:    0.5mm; /* bilo 2mm */
+
+  --page-scale: 1;
+}
+
+/* RESET + osnove */
+*{ box-sizing:border-box; }
+html,body{
+  margin:0; padding:0; background:#fff; color:#0d1021;
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,ui-sans-serif,sans-serif;
+}
+img{ display:block; max-width:100%; height:auto; }
+
+/* PRINT */
+@page{ size: 210mm var(--page-h); margin: 0; }
+
+/* KADAR STRANICE */
+.page{
+  width:210mm;
+  height: var(--page-h);
+  min-height: 0 !important;
+  margin:0 auto; position:relative;
+
+  display:flex; flex-direction:column; align-items:center;
+  gap: var(--page-gap);
+  padding: var(--page-pad-top) 8mm var(--page-pad-bottom);
+
+  overflow: hidden;
+  transform-origin: top center;
+  transform: scale(var(--page-scale));
+}
+
+.blok{ width:100%; display:grid; place-items:center; }
+
+/* Foto + imena */
+.hero{ margin-top: var(--offset-hero); }
+.hero-img{ width:min(186mm,100%); border-radius:6px; }
+.names{ margin-top: var(--offset-names); }
+.names-img{ width:min(180mm,92%); }
+
+/* Muzička traka */
+.music{ margin-top: var(--offset-music); }
+.music-banner{
+  position:relative;
+  width: min(var(--media-w-mm), var(--media-w-pct));
+}
+.banner-img{ width:100%; }
+.music-toggle{
+  position:absolute; left:var(--music-toggle-x,50%); top:var(--music-toggle-y,50%);
+  transform:translate(-50%,-50%); width:14mm; height:14mm;
+  display:grid; place-items:center; border:none; background:transparent;
+  font-size:clamp(18px,5vw,11mm); line-height:1; color:#1d2447; cursor:pointer; padding:0;
+}
+.music-toggle:active{ transform:translate(-50%,-50%) scale(0.98); }
+
+/* Ostalo */
+.pozvani{ margin-top: var(--offset-pozvani); }
+.pozvani-img{ width:min(170mm,92%); }
+.countdown-venci{ margin-top: var(--offset-venci); }
+.venci{ position:relative; width:min(165mm,89%); }
+.venci-img{ width:100%; }
+.cd{ position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center; }
+.cd span{ font-size:clamp(16px, 5.4vw, 10mm); font-weight:300; color:#5E6FB0; line-height:1; } /* manje */
+.cd1{ left:13.7%; top:48.5%; } .cd2{ left:38.4%; top:48.5%; }
+.cd3{ left:62.8%; top:48.2%; } .cd4{ left:86.3%; top:48.5%; }
+.save{ margin-top: var(--offset-save); }
+.save-wrap{ position:relative; width:min(210mm,100%); }
+.save-img{ width:100%; }
+.sek-lokacija-naslov{ margin-top: var(--offset-lokacija-naslov); }
+.lokacija-naslov{ width: min(100%,200mm); }
+.sek-mapa{ margin-top: var(--offset-mapa); }
+.mapa-slika{ width: min(100%,194mm); transition: transform .2s ease; }
+.mapa-link:hover .mapa-slika{ transform: scale(1.01); }
+
+/* RSVP (slika + klik-krugovi; ispod input + dugme) */
+.blok-rsvp{
+  margin-top: var(--offset-rsvp);
+  width: 100%;
+  display:grid; justify-items:center; gap: var(--rsvp-gap);
+}
+.rsvp-form{
+  display:grid; justify-items:center; gap: var(--rsvp-gap);
+  width: var(--rsvp-card-w);
+}
+.rsvp-card{
+  position:relative;
+  width: 100%;
+}
+.rsvp-bg{
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events:none; /* da ne blokira klik */
+}
+
+/* Klik-krugovi (radio) */
+.dot{
+  position:absolute; transform:translate(-50%,-50%);
+  width: var(--dot-d); height: var(--dot-d);
+  cursor:pointer; display:grid; place-items:center;
+  box-sizing: border-box;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: transparent;
+  z-index:2;
+}
+.dot input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+.dot .mark{ pointer-events:none; width:100%; height:100%; display:grid; place-items:center; }
+.dot .mark::after{
+  content:""; width: var(--mark-size); height: var(--mark-size);
+  border-radius:50%; transform:scale(0);
+  background:#0d2247; box-shadow:0 0 0 3px rgba(13,34,71,.08);
+  transition: transform .15s ease;
+}
+.dot input:checked + .mark::after{ transform:scale(1); }
+
+/* POZICIJE */
+.dot.da{ left: var(--da-x); top: var(--da-y); }
+.dot.ne{ left: var(--ne-x); top: var(--ne-y); }
+
+/* Polje ispod slike + dugme */
+.ime-below{
+  width: 100%;
+  height: var(--ime-h);
+  border:1px solid #c7cdd8; border-radius:40px;
+  background:rgba(255,255,255,0.92);
+  padding: 0 12mm;
+  font-size:clamp(13px,3.2vw,17px); outline:none; /* malo manje */
+}
+.ime-below::placeholder{ color:#8c95ab; }
+
+.btn{
+  border:1px solid transparent; border-radius:40px;
+  padding: var(--btn-pad-v) var(--btn-pad-h);
+  font-weight:500; cursor:pointer; letter-spacing:.3px;
+}
+.btn-plava{ background:#eaf1ff; color:#0d2247; border-color:#c6d6ff; }
+.btn-plava:hover{ filter:brightness(.98); }
+
+/* REP KRAJA (11 iznad 10) */
+.tail{
+  width:100%;
+  display:flex; flex-direction:column;
+  gap: var(--tail-gap);
+  margin-top:auto; flex: 0 0 auto;
+}
+.sek-11, .blok-footer{ flex: 0 0 auto; }
+.sek-11{ margin-top: 0; }
+.slika11-wrap{ position: relative; width: min(210mm, 100%); }
+.slika11{ width: 100%; }
+
+.blok-footer{
+  margin-top: 0 !important;
+  margin-left: -8mm; margin-right: -8mm;
+  width: calc(100% + 16mm);
+  margin-bottom: calc(-1 * var(--page-pad-bottom));
+  padding: 0;
+}
+.footer-logo{ width:100%; opacity:.9; }
+
+/* Print — zadrži scale ako je primijenjen */
+@media print{
+  .page{
+    height: var(--page-h) !important;
+    min-height: var(--page-h) !important;
+    overflow: hidden !important;
+    transform: scale(var(--page-scale)) !important;
+  }
+}
+
+/* ====== DESKTOP FINO PODEŠAVANJE (samo ≥801px) ====== */
+@media (min-width:801px){
+  .rsvp-form{ row-gap: 2mm; }         /* bilo 4mm */
+  .rsvp-card{ margin-bottom: -2mm; }  /* zadrži blagi lift */
+  #rsvp-form .ime-below{ margin-top: -1mm; }
+  #rsvp-form #posalji{  margin-top: -1mm; }
+}
+
+/* ====== MOBILE ULTRA-COMPACT (≤800px) — zbijeno i stabilno ====== */
+@media (max-width:800px){
+
+  /* Reset offseta + kompaktniji padding */
+  :root{
+    --offset-hero:0; --offset-names:0; --offset-music:0; --offset-pozvani:0;
+    --offset-venci:0; --offset-save:0; --offset-lokacija-naslov:0; --offset-mapa:0;
+    --offset-rsvp:0;
+
+    --page-pad-top: 4vw;   /* bilo 6vw */
+    --page-pad-bottom: 6vw;/* bilo 8vw */
+
+    /* manji kružići */
+    --dot-d: clamp(14px, 4.5vw, 20px); /* bilo 20px/26px */
+    --mark-size: 40%;
+
+    /* sitno poravnanje tačaka po PNG-u */
+    --da-x:30%; --da-y:36%;
+    --ne-x:70%; --ne-y:36%;
+  }
+
+  /* manji razmak među sekcijama */
+  .page{ padding: 4vw 4vw 6vw; gap: 2.2vw; width:100%; }
+
+  /* mediji pune širine */
+  .hero-img,.names-img,.music-banner,.pozvani-img,.venci,.save-wrap,
+  .lokacija-naslov,.mapa-slika,.slika11,.slika11-wrap{
+    width:100%; max-width:100%;
+  }
+
+  /* RSVP bez negativnih margina — jako kompaktno */
+  .blok-rsvp{ width:100%; margin:0; }
+  .rsvp-card{ width:100%; margin:0 !important; }
+  .rsvp-form{ width:100%; display:grid; align-items:start; row-gap:4px !important; }
+
+  #rsvp-form .ime-below{
+    height: 38px;
+    padding: 0 12px;
+    font-size: clamp(12px, 3.4vw, 14px);
+    margin:0 !important; transform:none !important; position:relative; z-index:3;
+  }
+  #rsvp-form #posalji{
+    display:inline-flex !important; align-items:center; justify-content:center;
+    height:auto !important; min-height:0 !important;
+    padding: 8px 12px !important;
+    font-size: clamp(12px, 3.4vw, 14px);
+    align-self:stretch !important;
+    margin:0 !important; transform:none !important; position:relative; z-index:3;
+  }
+
+  /* odbrojavanje — još manje */
+  .cd span{ font-size: 7.2vw; }  /* bilo 12vw pa 8.8vw */
+
+  /* donji dio bez viška razmaka */
+  .sek-11{ margin-top:0 !important; }
+  .blok-footer{
+    margin-top:0 !important;
+    margin-left:-4vw; margin-right:-4vw; width:calc(100% + 8vw);
+  }
+}
+
+/* === NO-CROP za ekran === */
+@media screen{
+  .page{
+    height: auto !important;
+    min-height: var(--page-h);
+    overflow: visible !important;
+    transform: none !important;
+  }
+  .tail, .sek-11, .blok-footer{ flex: 0 0 auto !important; }
+}
+/* ========== ULTRA-COMPACT OVERRIDES — paste at end ========== */
+
+/* 1) GLOBAL: skraći stranicu + minimalni razmaci */
+:root{
+  --page-h: 760mm;              /* bilo veće — kraće sveukupno */
+  --page-gap: 1.2mm;            /* globalni razmak sekcija */
+  --page-pad-top: 2mm;
+  --page-pad-bottom: 4mm;
+  --rsvp-gap: 2mm;              /* razmak u RSVP formi */
+
+  /* KRUŽIĆI (DESKTOP): prvi desno+gore, drugi samo gore */
+  --da-x: 58%;  --da-y: 30%;    /* bilo 15/32 — pomjereno desno i gore */
+  --ne-x: 75%;  --ne-y: 30%;    /* x isto, y gore */
+  --dot-d: clamp(16px, 2vw, 6.5mm);  /* manji kružići na desktopu */
+  --mark-size: 40%;
+}
+
+/* 2) Desktop fine-tune (≥801px) — još zbijenije */
+@media (min-width:801px){
+  .rsvp-form{ row-gap: 1.5mm !important; }
+  .rsvp-card{ margin-bottom: -1mm !important; }
+  #rsvp-form .ime-below{ margin-top: -1mm !important; }
+  #rsvp-form #posalji{  margin-top: -1mm !important; }
+  .cd span{ font-size: clamp(14px, 4.6vw, 9mm) !important; } /* manji brojevi */
+}
+
+/* 3) Mobile ULTRA (≤800px) — maksimalno zbijeno + tačne pozicije */
+@media (max-width:800px){
+  :root{
+    --page-pad-top: 3vw;
+    --page-pad-bottom: 4vw;
+
+    /* KRUŽIĆI (MOBILE): prvi desno+gore, drugi samo gore */
+    --da-x: 60%;  --da-y: 34%;     /* pomjereno desno i gore */
+    --ne-x: 70%;  --ne-y: 34%;     /* samo gore */
+
+    --dot-d: clamp(12px, 4.2vw, 18px); /* dosta manji */
+    --mark-size: 36%;
+  }
+
+  .page{ padding: 3vw 3.5vw 4vw; gap: 1.8vw; }
+
+  .rsvp-form{ row-gap: 3px !important; }
+  #rsvp-form .ime-below{
+    height: 36px; padding: 0 12px;
+    font-size: clamp(12px, 3.2vw, 14px);
+    margin:0 !important; transform:none !important;
+  }
+  #rsvp-form #posalji{
+    padding: 6px 12px !important;
+    font-size: clamp(12px, 3.2vw, 14px);
+    margin:0 !important; transform:none !important;
+  }
+
+  /* manji brojevi odbrojavanja */
+  .cd span{ font-size: 6.4vw !important; }
+
+  /* donji dio bez velikih luftova */
+  .sek-11{ margin-top:0 !important; }
+  .blok-footer{
+    margin-top:0 !important;
+    margin-left:-4vw; margin-right:-4vw; width:calc(100% + 8vw);
+  }
+}
+/* ========== /ULTRA-COMPACT OVERRIDES ========== */
+/* ========== COMPACT + FIX DOTS (paste at very end) ========== */
+
+/* 1) Globalno skrati i zbij sekcije */
+:root{
+  --page-gap: 1mm;           /* manji razmak između sekcija */
+  --page-pad-top: 2mm;
+  --page-pad-bottom: 3mm;
+
+  /* DOTS (DESKTOP): prvi lijevo + gore, drugi samo gore */
+  --da-x: 26%;  --da-y: 30%;   /* "Da" lijevo i gore */
+  --ne-x: 70%;  --ne-y: 30%;   /* "Ne" isto udesno, samo gore */
+  --dot-d: clamp(14px, 1.8vw, 6mm);  /* manji kružići na desktopu */
+  --mark-size: 38%;
+}
+
+/* 2) Smanji realne širine elemenata na desktopu da sve bude niže (kraće) */
+@media (min-width:801px){
+  .hero-img{           width: min(170mm, 92%) !important; }
+  .names-img{          width: min(168mm, 90%) !important; }
+  .pozvani-img{        width: min(160mm, 88%) !important; }
+  .venci{              width: min(156mm, 86%) !important; }
+  .save-wrap{          width: min(188mm, 92%) !important; }
+  .lokacija-naslov{    width: min(180mm, 92%) !important; }
+  .mapa-slika{         width: min(184mm, 92%) !important; }
+  .rsvp-form{          width: min(188mm, 92%) !important; }
+  .cd span{            font-size: clamp(14px, 4.6vw, 8.5mm) !important; }
+
+  .rsvp-form{ row-gap: 1.2mm !important; }
+  .rsvp-card{ margin-bottom: -1mm !important; }
+  #rsvp-form .ime-below{ margin-top: -1mm !important; }
+  #rsvp-form #posalji{  margin-top: -1mm !important; }
+}
+
+/* 3) MOBILNI — maksimalno zbijeno + tačni kružići */
+@media (max-width:800px){
+  :root{
+    --page-pad-top: 3vw;
+    --page-pad-bottom: 4vw;
+
+    /* DOTS (MOBILE): prvi lijevo+gore, drugi samo gore */
+    --da-x: 28%;  --da-y: 34%;
+    --ne-x: 70%;  --ne-y: 34%;
+
+    --dot-d: clamp(12px, 4vw, 18px);  /* dosta manji na tel */
+    --mark-size: 34%;
+  }
+
+  /* smanji razmak među sekcijama */
+  .page{ padding: 3vw 3.5vw 4vw !important; gap: 1.6vw !important; }
+
+  /* Smanji sve slike/blokove na ~92% širine ekrana (kraće po visini) */
+  .hero-img,
+  .names-img,
+  .music-banner,
+  .pozvani-img,
+  .venci,
+  .save-wrap,
+  .lokacija-naslov,
+  .mapa-slika,
+  .slika11,
+  .slika11-wrap{
+    width: 92% !important;
+    max-width: 92% !important;
+    margin-left: auto; margin-right: auto;
+  }
+
+  /* RSVP kompakt */
+  .blok-rsvp{ width:100%; margin:0 !important; }
+  .rsvp-card{ width:100%; margin:0 !important; }
+  .rsvp-form{ width:92% !important; row-gap: 4px !important; }
+
+  #rsvp-form .ime-below{
+    height: 36px; padding: 0 12px;
+    font-size: clamp(12px, 3.2vw, 14px);
+    margin:0 !important; transform:none !important; position:relative; z-index:3;
+  }
+  #rsvp-form #posalji{
+    padding: 6px 12px !important;
+    font-size: clamp(12px, 3.2vw, 14px);
+    margin:0 !important; transform:none !important;
+    display:inline-flex !important; align-items:center; justify-content:center;
+    height:auto !important; min-height:0 !important;
+    align-self:stretch !important;
+  }
+
+  /* odbrojavanje manje */
+  .cd span{ font-size: 6.2vw !important; }
+
+  /* donji dio bez lufta */
+  .sek-11{ margin-top:0 !important; }
+  .blok-footer{
+    margin-top:0 !important;
+    margin-left:-4vw; margin-right:-4vw; width:calc(100% + 8vw);
+  }
+}
+/* ========== /COMPACT + FIX DOTS ========== */
+/* ========== SUPER-COMPACT v2 + dot tweak (paste at very end) ========== */
+
+/* 1) Global: minimal razmaci + pomjeraj kružića */
+:root{
+  --page-gap: 0.6mm;
+  --page-pad-top: 1.2mm;
+  --page-pad-bottom: 2.4mm;
+
+  /* DOTS (DESKTOP): "Da" malko udesno + gore; "Ne" samo gore */
+  --da-x: 29%;  --da-y: 30%;
+  --ne-x: 70%;  --ne-y: 30%;
+
+  --dot-d: clamp(12px, 1.6vw, 5.5mm);
+  --mark-size: 34%;
+}
+
+/* 2) Desktop — kompaktnije */
+@media (min-width:801px){
+  .rsvp-form{ row-gap: 0.8mm !important; }
+  .rsvp-card{ margin-bottom: -0.6mm !important; }
+  #rsvp-form .ime-below{ margin-top: -0.6mm !important; }
+  #rsvp-form #posalji{  margin-top: -0.6mm !important; }
+  .cd span{ font-size: clamp(12px, 4vw, 7.5mm) !important; } /* manji brojevi */
+}
+
+/* 3) Mobile — maksimalno zbijeno + dot fine-tune */
+@media (max-width:800px){
+  :root{
+    --page-pad-top: 2vw;
+    --page-pad-bottom: 3vw;
+
+    /* "Da" malko udesno + gore; "Ne" samo gore */
+    --da-x: 30%;  --da-y: 34%;
+    --ne-x: 70%;  --ne-y: 34%;
+
+    --dot-d: clamp(10px, 3.6vw, 16px);
+    --mark-size: 32%;
+  }
+
+  .page{ padding: 2vw 3vw 3vw !important; gap: 1.2vw !important; }
+
+  /* smanji širine da sve bude niže (kraće) */
+  .hero-img,.names-img,.music-banner,.pozvani-img,.venci,
+  .save-wrap,.lokacija-naslov,.mapa-slika,.slika11,.slika11-wrap{
+    width: 88% !important; max-width: 88% !important;
+    margin-left:auto; margin-right:auto;
+  }
+
+  .rsvp-form{ width: 88% !important; row-gap: 2px !important; }
+  #rsvp-form .ime-below{
+    height: 34px; padding: 0 12px;
+    font-size: clamp(12px, 3vw, 13px);
+  }
+  #rsvp-form #posalji{
+    padding: 6px 12px !important;
+    font-size: clamp(12px, 3vw, 13px);
+  }
+
+  /* manji brojevi odbrojavanja */
+  .cd span{ font-size: 5.6vw !important; }
+}
+/* ========== /SUPER-COMPACT v2 ========== */
+/* ========== ULTRA-COMPACT v3 + dot tweak (paste at very end) ========== */
+
+/* 1) Global: još manji razmaci + blagi pomak "Da" udesno */
+:root{
+  --page-gap: 0.4mm;
+  --page-pad-top: 1mm;
+  --page-pad-bottom: 2mm;
+
+  /* DOTS (DESKTOP) — malko udesno i gore */
+  --da-x: 30.5%; --da-y: 30%;
+  --ne-x: 70%;   --ne-y: 30%;
+
+  --dot-d: clamp(10px, 1.4vw, 5mm);
+  --mark-size: 30%;
+}
+
+/* Desktop – dodatno sabij */
+@media (min-width:801px){
+  .rsvp-form{ row-gap: 0.5mm !important; }
+  .rsvp-card{ margin-bottom: -0.5mm !important; }
+  #rsvp-form .ime-below{ margin-top: -0.5mm !important; }
+  #rsvp-form #posalji{  margin-top: -0.5mm !important; }
+  .cd span{ font-size: clamp(11px, 3.6vw, 7mm) !important; }
+}
+
+/* Mobile – maksimalno zbijeno + "Da" još mrvu udesno */
+@media (max-width:800px){
+  :root{
+    --page-pad-top: 1.5vw;
+    --page-pad-bottom: 2.4vw;
+
+    /* "Da" mrvu udesno (sa 30% -> 31%), "Ne" ostaje isto */
+    --da-x: 31%;  --da-y: 34%;
+    --ne-x: 70%;  --ne-y: 34%;
+
+    --dot-d: clamp(9px, 3.2vw, 15px);
+    --mark-size: 28%;
+  }
+
+  .page{ padding: 1.5vw 3vw 2.4vw !important; gap: 0.8vw !important; }
+
+  /* smanji širine da sve ukupno bude niže (kraće) */
+  .hero-img,.names-img,.music-banner,.pozvani-img,.venci,
+  .save-wrap,.lokacija-naslov,.mapa-slika,.slika11,.slika11-wrap{
+    width: 86% !important; max-width: 86% !important;
+    margin-left:auto; margin-right:auto;
+  }
+
+  .rsvp-form{ width: 86% !important; row-gap: 1px !important; }
+  #rsvp-form .ime-below{
+    height: 32px; padding: 0 10px;
+    font-size: clamp(12px, 2.8vw, 13px);
+  }
+  #rsvp-form #posalji{
+    padding: 5px 10px !important;
+    font-size: clamp(12px, 2.8vw, 13px);
+  }
+
+  /* odbrojavanje još malo manje */
+  .cd span{ font-size: 5.2vw !important; }
+}
+/* ========== /ULTRA-COMPACT v3 ========== */
+/* ========== HYPER-COMPACT v4 + dot tweak (paste at very end) ========== */
+
+/* 1) Global: minimal razmaci + "Da" udesno */
+:root{
+  --page-gap: 0.3mm;
+  --page-pad-top: 0.8mm;
+  --page-pad-bottom: 1.6mm;
+
+  /* DOTS (DESKTOP) — "Da" mrvu udesno i gore, "Ne" isto gore */
+  --da-x: 31.5%; --da-y: 29.5%;
+  --ne-x: 70%;   --ne-y: 29.5%;
+
+  --dot-d: clamp(9px, 1.2vw, 4.5mm);
+  --mark-size: 26%;
+}
+
+/* 2) Desktop — sabij sve */
+@media (min-width:801px){
+  .page{ gap: 0.3mm !important; }
+  .rsvp-form{ row-gap: 0.4mm !important; }
+  .rsvp-card{ margin-bottom: -0.4mm !important; }
+  #rsvp-form .ime-below,
+  #rsvp-form #posalji{ margin-top: -0.4mm !important; }
+  .cd span{ font-size: clamp(10px, 3.2vw, 6.5mm) !important; } /* manji brojevi */
+}
+
+/* 3) Mobile — maksimalno zbijeno + "Da" još mrvu udesno */
+@media (max-width:800px){
+  :root{
+    --page-pad-top: 1vw;
+    --page-pad-bottom: 1.6vw;
+
+    /* "Da" udesno (više nego ranije), "Ne" isto gore */
+    --da-x: 32.5%; --da-y: 33.5%;
+    --ne-x: 70%;   --ne-y: 33.5%;
+
+    --dot-d: clamp(8px, 2.8vw, 14px);
+    --mark-size: 24%;
+  }
+
+  .page{ padding: 1vw 3vw 1.6vw !important; gap: 0.6vw !important; }
+
+  /* suzi medije da ukupno skratimo pozivnicu */
+  .hero-img,.names-img,.music-banner,.pozvani-img,.venci,
+  .save-wrap,.lokacija-naslov,.mapa-slika,.slika11,.slika11-wrap{
+    width: 82% !important; max-width: 82% !important; margin: 0 auto;
+  }
+
+  .rsvp-form{ width: 82% !important; row-gap: 0px !important; }
+  #rsvp-form .ime-below{
+    height: 30px; padding: 0 10px;
+    font-size: clamp(11px, 2.6vw, 12px);
+  }
+  #rsvp-form #posalji{
+    padding: 4px 10px !important;
+    font-size: clamp(11px, 2.6vw, 12px);
+  }
+
+  /* još manji brojevi odbrojavanja */
+  .cd span{ font-size: 4.8vw !important; }
+}
+/* ========== /HYPER-COMPACT v4 ========== */
+/* ========== MEGA-COMPACT v5 + dot tweak (paste at very end) ========== */
+
+/* 1) Global — minimal razmaci + "Da" još mrvu udesno */
+:root{
+  --page-h: 820mm;                 /* kraća stranica za print/fit */
+  --page-gap: 0.2mm;
+  --page-pad-top: 0.6mm;
+  --page-pad-bottom: 1.2mm;
+
+  /* DOTS (DESKTOP) */
+  --da-x: 32.2%; --da-y: 29%;
+  --ne-x: 70%;   --ne-y: 29%;
+
+  --dot-d: clamp(8px, 1.1vw, 4.2mm);
+  --mark-size: 22%;
+}
+
+/* 2) Desktop — dodatno skraćivanje */
+@media (min-width:801px){
+  .page{ gap: 0.2mm !important; }
+  /* suzi sve glavne slike da ukupna visina bude manja */
+  .hero-img,.names-img,.music-banner,.pozvani-img,.venci,
+  .save-wrap,.lokacija-naslov,.mapa-slika,.slika11,.slika11-wrap{
+    width: 88% !important; max-width: 88% !important; margin: 0 auto;
+  }
+  .rsvp-form{ width: 88% !important; row-gap: 0.3mm !important; }
+  .rsvp-card{ margin-bottom: -0.3mm !important; }
+  #rsvp-form .ime-below, #rsvp-form #posalji{ margin-top: -0.3mm !important; }
+
+  /* manji brojevi odbrojavanja */
+  .cd span{ font-size: clamp(9px, 3vw, 6mm) !important; }
+}
+
+/* 3) Mobile — maksimalno zbijeno + "Da" još malo udesno */
+@media (max-width:800px){
+  :root{
+    --page-pad-top: 0.8vw;
+    --page-pad-bottom: 1.2vw;
+
+    /* "Da" mrvicu udesno (ali bez pretjerivanja) */
+    --da-x: 33.2%; --da-y: 33%;
+    --ne-x: 70%;   --ne-y: 33%;
+
+    --dot-d: clamp(7px, 2.4vw, 12px);
+    --mark-size: 20%;
+  }
+
+  .page{ padding: 0.8vw 3vw 1.2vw !important; gap: 0.5vw !important; }
+
+  /* suzi medije da cijela pozivnica bude niža */
+  .hero-img,.names-img,.music-banner,.pozvani-img,.venci,
+  .save-wrap,.lokacija-naslov,.mapa-slika,.slika11,.slika11-wrap{
+    width: 78% !important; max-width: 78% !important; margin: 0 auto;
+  }
+  .rsvp-form{ width: 78% !important; row-gap: 0px !important; }
+
+  #rsvp-form .ime-below{
+    height: 28px; padding: 0 10px;
+    font-size: clamp(11px, 2.5vw, 12px);
+  }
+  #rsvp-form #posalji{
+    padding: 4px 10px !important;
+    font-size: clamp(11px, 2.5vw, 12px);
+  }
+
+  /* još manji brojevi odbrojavanja */
+  .cd span{ font-size: 4.2vw !important; }
+}
+/* ========== /MEGA-COMPACT v5 ========== */
